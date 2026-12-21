@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FormFit India — Free Exam Photo & Signature Resizer (Exact KB, 100% Private)</title>
+  <meta name="description" content="Resize photos, signatures, thumbprints & declarations to exact KB and pixel limits for UPSC, SSC, IBPS, SBI, NEET, JEE, PAN, and PSSSB forms. 100% browser-based, zero uploads, zero ads." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121931;
+      --surface-2: #192342;
+      --border: #27345f;
+      --text: #eef2ff;
+      --muted: #9aa7cc;
+      --accent: #4f8cff;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #172347 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.32);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+    }
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .preset-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .preset-btn:hover { border-color: var(--accent); }
+    .preset-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .spec-note {
+      background: rgba(79, 140, 255, 0.1);
+      border: 1px solid rgba(79, 140, 255, 0.25);
+      color: #cfe0ff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 26px 16px;
+      text-align: center;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.02);
+      transition: 0.15s ease;
+      margin-bottom: 16px;
+    }
+    .dropzone:hover, .dropzone.drag {
+      border-color: var(--accent);
+      background: rgba(79, 140, 255, 0.08);
+    }
+    .dropzone strong { display: block; font-size: 0.98rem; margin-bottom: 4px; }
+    .dropzone span { color: var(--muted); font-size: 0.82rem; }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input[type="number"],
+    .field input[type="text"],
+    .field select {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+    }
+    .toggles {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .toggle-row input { width: 17px; height: 17px; accent-color: var(--accent); }
+    .btn-primary {
+      width: 100%;
+      margin-top: 16px;
+      background: linear-gradient(135deg, #4f8cff, #2563eb);
+      color: #fff;
+      border: none;
+      border-radius: 11px;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .preview-box {
+      background: #090d1a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .preview-box img {
+      max-width: 100%;
+      max-height: 270px;
+      border-radius: 6px;
+      background: #fff;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .stat .k { font-size: 0.72rem; color: var(--muted); }
+    .stat .v { font-size: 0.92rem; font-weight: 700; margin-top: 2px; }
+    .status-ok { color: #86efac; }
+    .status-warn { color: #fcd34d; }
+    .btn-download {
+      width: 100%;
+      background: var(--accent-2);
+      color: #052e16;
+      border: none;
+      border-radius: 11px;
+      padding: 11px 16px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+    }
+    .tip-card {
+      margin-top: 18px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(79, 140, 255, 0.1));
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .tip-info { flex: 1; min-width: 220px; }
+    .tip-info h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .tip-info p { margin: 0 0 12px; color: var(--muted); font-size: 0.87rem; }
+    .tip-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-upi {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f59e0b;
+      color: #1c1100;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 9px 14px;
+      border-radius: 10px;
+    }
+    .btn-copy {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 9px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .qr-wrap {
+      background: #fff;
+      padding: 8px;
+      border-radius: 10px;
+      text-align: center;
+      color: #111827;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .qr-wrap img { display: block; width: 112px; height: 112px; }
+    footer {
+      margin-top: 26px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    footer a { color: #93c5fd; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>FormFit India</h1>
+        <p>Exact KB & pixel resizer for Indian exam & government forms</p>
+      </div>
+      <div class="badge">100% Browser-Side &bull; Zero Uploads &bull; No Ads</div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Pick Exam Preset & Upload</h2>
+        <div class="presets" id="presetBar"></div>
+        <div class="spec-note" id="specNote"></div>
+
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="fileInput" accept="image/*" hidden />
+          <strong>Tap or drop your Photo / Signature here</strong>
+          <span>Supports JPG, PNG, WebP &mdash; processed locally on your device</span>
+        </label>
+
+        <div class="controls">
+          <div class="field">
+            <label for="widthIn">Width (px)</label>
+            <input type="number" id="widthIn" min="20" max="4000" value="200" />
+          </div>
+          <div class="field">
+            <label for="heightIn">Height (px)</label>
+            <input type="number" id="heightIn" min="20" max="4000" value="230" />
+          </div>
+          <div class="field">
+            <label for="minKbIn">Min Size (KB)</label>
+            <input type="number" id="minKbIn" min="1" max="2000" value="20" />
+          </div>
+          <div class="field">
+            <label for="maxKbIn">Max Size (KB)</label>
+            <input type="number" id="maxKbIn" min="2" max="5000" value="50" />
+          </div>
+        </div>
+
+        <div class="toggles">
+          <label class="toggle-row">
+            <input type="checkbox" id="sigClean" />
+            <span><strong>Signature Cleaner</strong> (whiten paper background &amp; darken ink)</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="addStamp" />
+            <span>Add <strong>Name &amp; Date</strong> strip at bottom (for TNPSC / Defence forms)</span>
+          </label>
+          <div class="controls" id="stampFields" style="display:none;">
+            <div class="field">
+              <label for="stampName">Candidate Name</label>
+              <input type="text" id="stampName" placeholder="e.g. AMANDEEP SINGH" />
+            </div>
+            <div class="field">
+              <label for="stampDate">Date of Photo</label>
+              <input type="text" id="stampDate" placeholder="e.g. 21-12-2026" />
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="processBtn" disabled>Resize &amp; Fit Exact KB</button>
+      </section>
+
+      <section class="card">
+        <h2>2. Result & Download</h2>
+        <div class="preview-box" id="previewBox">
+          <span style="color:var(--muted);font-size:0.88rem;">Upload an image to preview the resized output</span>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="k">Original</div>
+            <div class="v" id="origSize">—</div>
+          </div>
+          <div class="stat">
+            <div class="k">Output</div>
+            <div class="v" id="outSize">—</div>
+          </div>
+          <div class="stat">
+            <div class="k">Status</div>
+            <div class="v" id="fitStatus">—</div>
+          </div>
+        </div>
+
+        <button class="btn-download" id="downloadBtn">Download Ready JPG</button>
+      </section>
+    </div>
+
+    <section class="tip-card">
+      <div class="tip-info">
+        <h3>Saved you 15 minutes of form-upload headache?</h3>
+        <p>FormFit India is 100% free with zero ads, zero watermarks, and zero server uploads. If it helped you submit your form smoothly, you can buy the creator a ₹10 chai via UPI.</p>
+        <div class="tip-actions">
+          <a class="btn-upi" href="upi://pay?pa=7973683895@fam&pn=Sunny&am=10&cu=INR&tn=FormFit%20India%20Chai">Pay ₹10 via UPI App</a>
+          <button class="btn-copy" id="copyUpiBtn" type="button">Copy UPI: 7973683895@fam</button>
+        </div>
+      </div>
+      <div class="qr-wrap">
+        <img alt="Scan to pay ₹10 via UPI" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=upi%3A%2F%2Fpay%3Fpa%3D7973683895%40fam%26pn%3DSunny%26am%3D10%26cu%3DINR%26tn%3DFormFit%2520India%2520Chai" />
+        Scan ₹10 UPI
+      </div>
+    </section>
+
+    <footer>
+      Built as an open-source, privacy-first utility &bull; <a href="https://github.com/SunnySampla/formfit-india" target="_blank" rel="noopener">Source on GitHub</a> &bull; Always double-check your latest official exam notification before final submission.
+    </footer>
+  </div>
+
+  <script>
+    const PRESETS = [
+      { id: "ibps-photo", label: "IBPS / SBI Photo", w: 200, h: 230, minKb: 20, maxKb: 50, sig: false, file: "ibps_photo.jpg", note: "IBPS / SBI / LIC passport photo: 200x230 px, strictly between 20 KB and 50 KB." },
+      { id: "ibps-sig", label: "SSC / IBPS Signature", w: 140, h: 60, minKb: 10, maxKb: 20, sig: true, file: "signature.jpg", note: "SSC CGL/CHSL & IBPS/SBI signature: 140x60 px, strictly 10–20 KB. (Note: SSC captures candidate photo live via webcam.)" },
+      { id: "upsc-photo", label: "UPSC Photo", w: 550, h: 550, minKb: 20, maxKb: 300, sig: false, file: "photo.jpg", note: "UPSC CSE/CDS/NDA photo: square 350x350 to 1000x1000 px, 20–300 KB, named photo.jpg." },
+      { id: "upsc-sig", label: "UPSC Signature", w: 550, h: 550, minKb: 20, maxKb: 300, sig: true, file: "signature.jpg", note: "UPSC signature: 350x350 to 1000x1000 px, 20–300 KB, named signature.jpg." },
+      { id: "nta-sig", label: "NEET / JEE Signature", w: 240, h: 100, minKb: 10, maxKb: 30, sig: true, file: "nta_signature.jpg", note: "NTA (NEET / JEE Main / CUET) signature: must be at least 10 KB and under 30 KB (portals reject under 10 KB!)." },
+      { id: "ibps-decl", label: "IBPS Declaration", w: 800, h: 400, minKb: 50, maxKb: 100, sig: true, file: "declaration.jpg", note: "IBPS / SBI handwritten declaration: 800x400 px, 50–100 KB (do not write in ALL CAPS)." },
+      { id: "pan-photo", label: "PAN Card Photo", w: 213, h: 213, minKb: 10, maxKb: 30, sig: false, file: "pan_photo.jpg", note: "NSDL / UTIITSL PAN photo: 213x213 px, max 30 KB." },
+      { id: "psssb-photo", label: "Punjab PSSSB Photo", w: 200, h: 230, minKb: 15, maxKb: 50, sig: false, file: "psssb_photo.jpg", note: "Punjab Govt (PSSSB / PPSC) photo: 200x230 px, 15–50 KB." },
+      { id: "custom", label: "Custom", w: 300, h: 300, minKb: 10, maxKb: 50, sig: false, file: "resized.jpg", note: "Set any custom pixel dimensions and exact KB window below." }
+    ];
+
+    let activePreset = PRESETS[0];
+    let loadedImg = null;
+    let outputBlob = null;
+
+    const presetBar = document.getElementById("presetBar");
+    const specNote = document.getElementById("specNote");
+    const widthIn = document.getElementById("widthIn");
+    const heightIn = document.getElementById("heightIn");
+    const minKbIn = document.getElementById("minKbIn");
+    const maxKbIn = document.getElementById("maxKbIn");
+    const sigClean = document.getElementById("sigClean");
+    const addStamp = document.getElementById("addStamp");
+    const stampFields = document.getElementById("stampFields");
+    const stampName = document.getElementById("stampName");
+    const stampDate = document.getElementById("stampDate");
+    const fileInput = document.getElementById("fileInput");
+    const dropzone = document.getElementById("dropzone");
+    const processBtn = document.getElementById("processBtn");
+    const previewBox = document.getElementById("previewBox");
+    const origSize = document.getElementById("origSize");
+    const outSize = document.getElementById("outSize");
+    const fitStatus = document.getElementById("fitStatus");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const copyUpiBtn = document.getElementById("copyUpiBtn");
+
+    function renderPresets() {
+      presetBar.innerHTML = "";
+      PRESETS.forEach((p) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "preset-btn" + (p.id === activePreset.id ? " active" : "");
+        b.textContent = p.label;
+        b.onclick = () => selectPreset(p);
+        presetBar.appendChild(b);
+      });
+    }
+
+    function selectPreset(p) {
+      activePreset = p;
+      widthIn.value = p.w;
+      heightIn.value = p.h;
+      minKbIn.value = p.minKb;
+      maxKbIn.value = p.maxKb;
+      sigClean.checked = p.sig;
+      specNote.textContent = p.note;
+      renderPresets();
+      if (loadedImg) processImage();
+    }
+
+    addStamp.addEventListener("change", () => {
+      stampFields.style.display = addStamp.checked ? "grid" : "none";
+    });
+
+    function handleFile(file) {
+      if (!file || !file.type.startsWith("image/")) return;
+      origSize.textContent = (file.size / 1024).toFixed(1) + " KB";
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          loadedImg = img;
+          processBtn.disabled = false;
+          processImage();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    fileInput.addEventListener("change", (e) => handleFile(e.target.files[0]));
+    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("drag"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("drag"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("drag");
+      handleFile(e.dataTransfer.files[0]);
+    });
+
+    function canvasToBlob(canvas, quality) {
+      return new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
+    }
+
+    function padJpegToMinBytes(blob, minBytes) {
+      return blob.arrayBuffer().then((buf) => {
+        const arr = new Uint8Array(buf);
+        if (arr.length >= minBytes) return blob;
+        const padNeeded = minBytes - arr.length;
+        // Append harmless trailing comment bytes after EOI or inside COM marker before EOI
+        const eoiIndex = arr.length - 2;
+        const out = new Uint8Array(arr.length + padNeeded + 4);
+        out.set(arr.slice(0, eoiIndex), 0);
+        // Add JPEG COM marker (0xFF 0xFE) with length
+        const chunkLen = Math.min(padNeeded, 65000);
+        const totalSeg = chunkLen + 2;
+        const finalArr = new Uint8Array(arr.length + 2 + totalSeg);
+        finalArr.set(arr.slice(0, eoiIndex), 0);
+        finalArr[eoiIndex] = 0xFF;
+        finalArr[eoiIndex + 1] = 0xFE;
+        finalArr[eoiIndex + 2] = (totalSeg >> 8) & 0xFF;
+        finalArr[eoiIndex + 3] = totalSeg & 0xFF;
+        finalArr.fill(0x20, eoiIndex + 4, eoiIndex + 4 + chunkLen);
+        finalArr.set(arr.slice(eoiIndex), eoiIndex + 4 + chunkLen);
+        return new Blob([finalArr], { type: "image/jpeg" });
+      });
+    }
+
+    async function processImage() {
+      if (!loadedImg) return;
+      const w = Math.max(20, parseInt(widthIn.value, 10) || 200);
+      const h = Math.max(20, parseInt(heightIn.value, 10) || 230);
+      const minBytes = Math.max(1, parseFloat(minKbIn.value) || 10) * 1024;
+      const maxBytes = Math.max(2, parseFloat(maxKbIn.value) || 50) * 1024;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, w, h);
+
+      const stampH = addStamp.checked ? Math.max(28, Math.round(h * 0.16)) : 0;
+      const drawH = h - stampH;
+
+      // Center-crop / cover fit for photos, contain fit for signatures
+      const imgRatio = loadedImg.width / loadedImg.height;
+      const boxRatio = w / drawH;
+      let sx = 0, sy = 0, sw = loadedImg.width, sh = loadedImg.height;
+      let dx = 0, dy = 0, dw = w, dh = drawH;
+
+      if (sigClean.checked) {
+        if (imgRatio > boxRatio) {
+          dh = w / imgRatio;
+          dy = (drawH - dh) / 2;
+        } else {
+          dw = drawH * imgRatio;
+          dx = (w - dw) / 2;
+        }
+      } else {
+        if (imgRatio > boxRatio) {
+          sw = loadedImg.height * boxRatio;
+          sx = (loadedImg.width - sw) / 2;
+        } else {
+          sh = loadedImg.width / boxRatio;
+          sy = (loadedImg.height - sh) / 2;
+        }
+      }
+
+      ctx.drawImage(loadedImg, sx, sy, sw, sh, dx, dy, dw, dh);
+
+      if (sigClean.checked) {
+        const imgData = ctx.getImageData(0, 0, w, drawH);
+        const d = imgData.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+          if (lum > 185) {
+            d[i] = d[i + 1] = d[i + 2] = 255;
+          } else {
+            const dark = Math.max(0, Math.round(lum * 0.55));
+            d[i] = d[i + 1] = d[i + 2] = dark;
+          }
+        }
+        ctx.putImageData(imgData, 0, 0);
+      }
+
+      if (addStamp.checked) {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, drawH, w, stampH);
+        ctx.fillStyle = "#111111";
+        ctx.textAlign = "center";
+        const nameTxt = (stampName.value || "CANDIDATE NAME").toUpperCase();
+        const dateTxt = stampDate.value || new Date().toLocaleDateString("en-GB");
+        const fSize = Math.max(10, Math.floor(stampH * 0.36));
+        ctx.font = `700 ${fSize}px sans-serif`;
+        ctx.fillText(nameTxt, w / 2, drawH + stampH * 0.44, w - 10);
+        ctx.font = `600 ${Math.max(9, fSize - 1)}px sans-serif`;
+        ctx.fillText(dateTxt, w / 2, drawH + stampH * 0.86, w - 10);
+      }
+
+      // Binary search JPEG quality for exact KB window
+      let lo = 0.08, hi = 0.98, best = null;
+      for (let i = 0; i < 12; i++) {
+        const mid = (lo + hi) / 2;
+        const b = await canvasToBlob(canvas, mid);
+        if (b.size <= maxBytes) {
+          best = b;
+          lo = mid;
+        } else {
+          hi = mid;
+        }
+      }
+      if (!best) best = await canvasToBlob(canvas, 0.05);
+      if (best.size < minBytes) {
+        best = await padJpegToMinBytes(best, Math.ceil(minBytes + 512));
+      }
+
+      outputBlob = best;
+      const kb = best.size / 1024;
+      outSize.textContent = kb.toFixed(1) + " KB";
+
+      const ok = best.size >= minBytes && best.size <= maxBytes;
+      fitStatus.textContent = ok ? "READY ✓" : "CHECK KB";
+      fitStatus.className = "v " + (ok ? "status-ok" : "status-warn");
+
+      const url = URL.createObjectURL(best);
+      previewBox.innerHTML = `<img src="${url}" alt="Resized preview" />`;
+      downloadBtn.style.display = "block";
+    }
+
+    processBtn.addEventListener("click", processImage);
+    downloadBtn.addEventListener("click", () => {
+      if (!outputBlob) return;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(outputBlob);
+      a.download = activePreset.file || "formfit_output.jpg";
+      a.click();
+    });
+
+    copyUpiBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("7973683895@fam");
+        copyUpiBtn.textContent = "Copied: 7973683895@fam ✓";
+        setTimeout(() => (copyUpiBtn.textContent = "Copy UPI: 7973683895@fam"), 2500);
+      } catch {
+        prompt("Copy UPI ID:", "7973683895@fam");
+      }
+    });
+
+    selectPreset(PRESETS[0]);
+  </script>
+</body>
+</html>
