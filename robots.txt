@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sunnysampla.github.io/formfit-india/sitemap.xml
