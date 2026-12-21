@@ -251,7 +251,9 @@
       { id: "nta-sig", label: "NEET / JEE Signature", w: 240, h: 100, minKb: 10, maxKb: 30, sig: true, file: "nta_signature.jpg", note: "NTA (NEET / JEE Main / CUET) signature: must be at least 10 KB and under 30 KB (portals reject under 10 KB!)." },
       { id: "neet-postcard", label: "NEET Postcard (4×6)", w: 400, h: 600, minKb: 10, maxKb: 200, sig: false, file: "neet_postcard.jpg", note: "NTA NEET 4×6 inch postcard photo: 400×600 px (2:3 ratio), 10–200 KB." },
       { id: "ibps-decl", label: "IBPS Declaration", w: 800, h: 400, minKb: 50, maxKb: 100, sig: true, file: "declaration.jpg", note: "IBPS / SBI handwritten declaration: 800×400 px, 50–100 KB (do not write in ALL CAPS)." },
-      { id: "pan-photo", label: "PAN Card Photo", w: 213, h: 213, minKb: 10, maxKb: 30, sig: false, file: "pan_photo.jpg", note: "NSDL / UTIITSL PAN photo: 213×213 px, max 30 KB." },
+      { id: "ibps-thumb", label: "IBPS Left Thumb", w: 240, h: 240, minKb: 20, maxKb: 50, dpi: 200, sig: true, file: "left_thumb.jpg", note: "IBPS / SBI / LIC left thumb impression: 240×240 px at 200 DPI, strictly 20–50 KB." },
+      { id: "pan-photo", label: "PAN Card Photo (300 DPI)", w: 213, h: 213, minKb: 10, maxKb: 30, dpi: 300, sig: false, file: "pan_photo.jpg", note: "NSDL / UTIITSL PAN photo: 213×213 px, 300 DPI JFIF header embedded, max 30 KB." },
+      { id: "pan-sig", label: "PAN Signature (200 DPI)", w: 400, h: 200, minKb: 10, maxKb: 60, dpi: 200, sig: true, file: "pan_signature.jpg", note: "NSDL / UTIITSL PAN signature: 400×200 px, 200 DPI JFIF header embedded, max 60 KB." },
       { id: "psssb-photo", label: "Punjab PSSSB Photo", w: 200, h: 230, minKb: 15, maxKb: 50, sig: false, file: "psssb_photo.jpg", note: "Punjab Govt (PSSSB / PPSC) photo: 200×230 px, 15–50 KB." },
       { id: "custom", label: "Custom", w: 300, h: 300, minKb: 10, maxKb: 50, sig: false, file: "resized.jpg", note: "Set any custom pixel dimensions and exact KB window below." }
     ];
@@ -339,6 +341,23 @@
 
     function canvasToBlob(canvas, quality) {
       return new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
+    }
+
+    // Patch JFIF APP0 header so Indian portals (PAN/SSC/IBPS) see exact 200 or 300 DPI
+    function setJpegDpi(blob, dpi) {
+      return blob.arrayBuffer().then((buf) => {
+        const arr = new Uint8Array(buf);
+        // Check for SOI (FF D8) + APP0 JFIF (FF E0 ... 'JFIF\0')
+        if (arr.length > 20 && arr[0] === 0xFF && arr[1] === 0xD8 && arr[2] === 0xFF && arr[3] === 0xE0) {
+          arr[13] = 1; // units = dots per inch
+          arr[14] = (dpi >> 8) & 0xFF;
+          arr[15] = dpi & 0xFF;
+          arr[16] = (dpi >> 8) & 0xFF;
+          arr[17] = dpi & 0xFF;
+          return new Blob([arr], { type: "image/jpeg" });
+        }
+        return blob;
+      });
     }
 
     function padJpegToMinBytes(blob, minBytes) {
@@ -459,6 +478,8 @@
         else { hi = mid; }
       }
       if (!best) best = await canvasToBlob(canvas, 0.05);
+      const targetDpi = activePreset.dpi || 300;
+      best = await setJpegDpi(best, targetDpi);
       if (best.size < minBytes) {
         best = await padJpegToMinBytes(best, Math.ceil(minBytes + 512));
       }
@@ -467,7 +488,7 @@
       outSize.textContent = (best.size / 1024).toFixed(1) + " KB";
 
       const ok = best.size >= minBytes && best.size <= maxBytes;
-      fitStatus.textContent = ok ? "READY ✓" : "CHECK KB";
+      fitStatus.textContent = ok ? `${targetDpi} DPI ✓` : "CHECK KB";
       fitStatus.className = "v " + (ok ? "status-ok" : "status-warn");
 
       previewBox.innerHTML = `<img src="${URL.createObjectURL(best)}" alt="Resized preview" />`;
