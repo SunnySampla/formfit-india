@@ -9,6 +9,18 @@
   <meta property="og:description" content="100% browser-side photo & signature resizer with exact min/max KB targeting, signature cleaner, and instant PDF export for UPSC, SSC, IBPS, NEET, JEE & PAN forms." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sunnysampla.github.io/formfit-india/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "FormFit India",
+    "url": "https://sunnysampla.github.io/formfit-india/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "description": "Free 100% browser-based photo, signature, thumbprint, and PDF resizer with exact KB and 200/300 DPI targeting for Indian exams (SSC CGL/GD, IBPS, SBI, UPSC, NEET, JEE, PAN, PSSSB)."
+  }
+  </script>
   <style>
     :root {
       --bg: #0b1020;
@@ -124,6 +136,11 @@
       color: #111827; font-size: 0.72rem; font-weight: 700;
     }
     .qr-wrap img { display: block; width: 112px; height: 112px; }
+    .ref-card { margin-top: 18px; }
+    .ref-table-wrap { overflow-x: auto; }
+    table.ref-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    table.ref-table th, table.ref-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    table.ref-table th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
     footer { margin-top: 26px; text-align: center; color: var(--muted); font-size: 0.8rem; }
     footer a { color: #93c5fd; }
   </style>
@@ -233,6 +250,35 @@
       <div class="qr-wrap">
         <img alt="Scan to pay ₹10 via UPI" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=upi%3A%2F%2Fpay%3Fpa%3D7973683895%40fam%26pn%3DSunny%26am%3D10%26cu%3DINR%26tn%3DFormFit%2520India%2520Chai" />
         Scan ₹10 UPI
+      </div>
+    </section>
+
+    <section class="card ref-card">
+      <h2>2026 Indian Exam Photo &amp; Signature Size Quick Reference</h2>
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Exam / Portal</th>
+              <th>Document</th>
+              <th>Dimensions</th>
+              <th>KB Range</th>
+              <th>DPI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>SSC CGL / CHSL / GD</td><td>Signature (Horizontal)</td><td>6.0 &times; 2.0 cm (709&times;236 px)</td><td>10&ndash;20 KB</td><td>300 DPI</td></tr>
+            <tr><td>IBPS / SBI / LIC</td><td>Passport Photo</td><td>200&times;230 px</td><td>20&ndash;50 KB</td><td>200 DPI</td></tr>
+            <tr><td>IBPS / SBI / LIC</td><td>Signature</td><td>140&times;60 px</td><td>10&ndash;20 KB</td><td>200 DPI</td></tr>
+            <tr><td>IBPS / SBI / LIC</td><td>Left Thumb Impression</td><td>240&times;240 px</td><td>20&ndash;50 KB</td><td>200 DPI</td></tr>
+            <tr><td>IBPS / SBI / LIC</td><td>Handwritten Declaration</td><td>800&times;400 px</td><td>50&ndash;100 KB</td><td>200 DPI</td></tr>
+            <tr><td>UPSC CSE / CDS / NDA</td><td>Photo &amp; Signature</td><td>350&times;350 to 1000&times;1000 px</td><td>20&ndash;300 KB</td><td>300 DPI</td></tr>
+            <tr><td>NTA (NEET / JEE / CUET)</td><td>Signature</td><td>240&times;100 px</td><td>10&ndash;30 KB</td><td>300 DPI</td></tr>
+            <tr><td>NTA NEET</td><td>Postcard Photo (4&times;6 in)</td><td>400&times;600 px</td><td>10&ndash;200 KB</td><td>300 DPI</td></tr>
+            <tr><td>PAN (NSDL / UTIITSL)</td><td>Photo / Signature</td><td>213&times;213 px / 400&times;200 px</td><td>&le;30 KB / &le;60 KB</td><td>300 / 200 DPI</td></tr>
+            <tr><td>Punjab Govt (PSSSB / PPSC)</td><td>Passport Photo</td><td>200&times;230 px</td><td>15&ndash;50 KB</td><td>300 DPI</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
